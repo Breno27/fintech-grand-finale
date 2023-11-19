@@ -30,10 +30,9 @@
 			<c:forEach items="${receitas }" var="r">
 				<tr>
 					<td>${r.recebimento}</td>
-					<td>${r.valor}</td>
 					<td></td>
 					<td>
-						<fmt:formatDate value="${r.idRecebimento.time }" pattern="dd/MM/yyyy"/>
+						<fmt:formatDate value="${r.data.time }" pattern="dd/MM/yyyy"/>
 					</td>
 					<td>${r.valor}</td>
 					<td>

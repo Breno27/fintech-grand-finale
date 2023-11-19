@@ -49,20 +49,6 @@ public class RecebimentoSevlet extends HttpServlet {
 		}
 	}
 
-    private void abrirFormEdicao(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-    	int codigo = Integer.parseInt(request.getParameter("codigo"));
-		Receita receita = receitaDao.buscar(codigo);
-		request.setAttribute("receita", receita);
-		carregarTipoRecebimento(request);
-		request.getRequestDispatcher("edicao-receita.jsp").forward(request, response);
-		
-	}
-    
-    private void carregarTipoRecebimento(HttpServletRequest request) {
-		List<TipoRecebimento> lista = Arrays.asList(TipoRecebimento.values());
-		request.setAttribute("tipoRecebimento", lista);
-	}
-
 	@Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
@@ -123,18 +109,12 @@ public class RecebimentoSevlet extends HttpServlet {
 		listar(request,response);
 	}
 
-	private void listar(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		List<Receita> lista = receitaDao.listar();
-		request.setAttribute("receitas", lista);
-		request.getRequestDispatcher("lista-receita.jsp").forward(request, response);
-	}
-
 	private void cadastrar(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		try {
 			
 			double valor = Double.parseDouble(request.getParameter("valor"));
-			int idRecebimento = Integer.parseInt(request.getParameter("idRecebimento"));
+			int idRecebimento = Integer.parseInt(request.getParameter("tipo-recebimento"));
 			
 			SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy");
 			
@@ -157,10 +137,33 @@ public class RecebimentoSevlet extends HttpServlet {
 		}
 		abrirFormCadastro(request, response);
 	}
+	
+    private void abrirFormEdicao(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    	int codigo = Integer.parseInt(request.getParameter("codigo"));
+		Receita receita = receitaDao.buscar(codigo);
+		request.setAttribute("receita", receita);
+		carregarTipoRecebimento(request);
+		request.getRequestDispatcher("edicao-receita.jsp").forward(request, response);
+		
+	}
 
 	private void abrirFormCadastro(HttpServletRequest request, HttpServletResponse response) 
 			throws ServletException, IOException {
+//		carregarTipoRecebimento(request);
+		request.setAttribute("tipoRecebimento", TipoRecebimento.values());
 		request.getRequestDispatcher("cadastro-receita.jsp").forward(request, response);
 	}
+	
+    private void carregarTipoRecebimento(HttpServletRequest request) {
+		List<TipoRecebimento> lista = Arrays.asList(TipoRecebimento.values());
+		request.setAttribute("tipoRecebimento", lista);
+	}
+	
+	private void listar(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		List<Receita> lista = receitaDao.listar();
+		request.setAttribute("receitas", lista);
+		request.getRequestDispatcher("lista-receita.jsp").forward(request, response);
+	}
+	
 
 }
