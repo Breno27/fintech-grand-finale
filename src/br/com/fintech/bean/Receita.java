@@ -1,7 +1,6 @@
 package br.com.fintech.bean;
 
 import java.util.Calendar;
-import java.util.List;
 
 public class Receita extends Transacao {
 	
@@ -34,13 +33,6 @@ public class Receita extends Transacao {
 
 	public void setTipoRecebimento(TipoRecebimento tipoRecebimento) {
 		this.tipoRecebimento = tipoRecebimento;
-	}
-	
-	public Double somaReceitas(List<Receita> receitas) {
-		Double totalReceitas = receitas.stream()
-				.mapToDouble(receita -> receita.getValor())
-				.sum();
-		return totalReceitas;
 	}
     
 }

@@ -160,6 +160,10 @@ public class DespesaServlet extends HttpServlet {
 	private void listar(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		List<Despesa> lista = despesaDao.listar();
 		request.setAttribute("despesas", lista);
+		Double total = lista.stream()
+				.mapToDouble(despesa -> despesa.getValor())
+				.sum();
+		request.setAttribute("total", total);
 		request.getRequestDispatcher("lista-despesa.jsp").forward(request, response);
 	}
 

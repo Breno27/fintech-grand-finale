@@ -10,7 +10,7 @@ public abstract class Transacao {
     }
 
     public double getValor() {
-        return valor;
+    	return valor;
     }
 
     public void setValor(double valor) {

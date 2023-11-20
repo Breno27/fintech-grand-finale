@@ -33,7 +33,9 @@
 						<fmt:formatDate value="${r.data.time }" pattern="dd/MM/yyyy"/>
 					</td>
 					<td>${r.tipoRecebimento.nome}</td>
-					<td>${r.valor}</td>
+					<td>
+						<fmt:formatNumber minFractionDigits="2" maxFractionDigits="2" value="${r.valor}"></fmt:formatNumber>
+					</td>
 					<td>
 						<c:url value="receita" var="link">
 							<c:param name="acao" value="abrir-form-edicao"/>
@@ -46,12 +48,14 @@
 					</td>
 				</tr>
 			</c:forEach>
-			<%-- <tr>
+			<tr>
 				<td>Total</td>
 				<td></td>
+				<td>
+					<fmt:formatNumber minFractionDigits="2" maxFractionDigits="2" value="${total}"></fmt:formatNumber>
+				</td>
 				<td></td>
-				<td>${r.somaReceitas()}</td>
-			</tr> --%>
+			</tr>
 		</table>
 	</div>
 	

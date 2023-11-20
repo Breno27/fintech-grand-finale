@@ -159,6 +159,10 @@ public class RecebimentoSevlet extends HttpServlet {
 	private void listar(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		List<Receita> lista = receitaDao.listar();
 		request.setAttribute("receitas", lista);
+		Double total = lista.stream()
+				.mapToDouble(receita -> receita.getValor())
+				.sum();
+		request.setAttribute("total", total);
 		request.getRequestDispatcher("lista-receita.jsp").forward(request, response);
 	}
 
