@@ -34,7 +34,7 @@
 					</td>
 					<td>${d.tipoDespesa.nome}</td>
 					<td>
-						<fmt:formatNumber minFractionDigits="2" maxFractionDigits="2" value="${d.valor}"></fmt:formatNumber>
+						<fmt:formatNumber minFractionDigits="2" maxFractionDigits="2" value="${d.valor} " type="currency" ></fmt:formatNumber>
 					</td>
 					<td>
 						<c:url value="despesa" var="link">
@@ -52,7 +52,7 @@
 				<td>Total</td>
 				<td></td>
 				<td>
-					<fmt:formatNumber minFractionDigits="2" maxFractionDigits="2" value="${total}"></fmt:formatNumber>
+					<fmt:formatNumber minFractionDigits="2" maxFractionDigits="2" value="${total}" type="currency" ></fmt:formatNumber>
 				</td>
 				<td></td>
 			</tr>

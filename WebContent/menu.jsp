@@ -7,6 +7,9 @@
 
   <div class="collapse navbar-collapse" id="navbarSupportedContent">
     <ul class="navbar-nav mr-auto">
+    	<li class="nav-item">
+        <a class="nav-link" href="consulta.jsp">Consulta</a>
+      </li>
       <li class="nav-item">
         <a class="nav-link" href="receita?acao=abrir-form-cadastro">Cadastro Receita</a>
       </li>
@@ -31,9 +34,9 @@
 	    </form>
     </c:if>
     <c:if test="${not empty user }">
-    		<span class="navbar-text">
-	    		${user }
-	    		<a href="login" class="btn btn-outline-primary my-2 my-sm-0">Sair</a>
+   		<span class="navbar-text">
+    		${user }
+    		<a href="login" class="btn btn-outline-primary my-2 my-sm-0">Sair</a>
 	  	</span>	
     </c:if>
   </div>

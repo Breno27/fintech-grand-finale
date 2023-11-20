@@ -33,7 +33,6 @@ public class LoginServlet extends HttpServlet {
 		if (usuarioDao.validarUsuario(usuario)) {
 			HttpSession session = request.getSession();
 			session.setAttribute("user", email);
-			String mensagem = "Um login foi realizado";
 		} else {
 			request.setAttribute("erro", "Usuário e/ou senha inválidos");
 		}
