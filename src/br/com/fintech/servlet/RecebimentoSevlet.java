@@ -19,23 +19,23 @@ import br.com.fintech.dao.ReceitaDAO;
 import br.com.fintech.exception.DBException;
 import br.com.fintech.factory.DAOFactory;
 
-@WebServlet("/recebimento")
+@WebServlet("/receita")
 public class RecebimentoSevlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-       
-   public ReceitaDAO receitaDao;
-	
-    @Override
+
+	public ReceitaDAO receitaDao;
+
+	@Override
 	public void init() throws ServletException {
 		super.init();
 		receitaDao = DAOFactory.getReceitaDAO();
 	}
-    
-    @Override
-	protected void doGet(HttpServletRequest request, HttpServletResponse response) 
+
+	@Override
+	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		String acao = request.getParameter("acao");
-		
+
 		switch (acao) {
 		case "listar":
 			listar(request, response);
@@ -50,26 +50,26 @@ public class RecebimentoSevlet extends HttpServlet {
 	}
 
 	@Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 
 		String acao = request.getParameter("acao");
-		
+
 		switch (acao) {
 		case "cadastrar":
 			cadastrar(request, response);
 			break;
 		case "editar":
-			editar(request,response);
+			editar(request, response);
 			break;
 		case "excluir":
 			excluir(request, response);
 			break;
 		}
-    }
-    
-		
-	private void excluir(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	}
+
+	private void excluir(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
 		int codigo = Integer.parseInt(request.getParameter("codigo"));
 		try {
 			receitaDao.remover(codigo);
@@ -78,24 +78,23 @@ public class RecebimentoSevlet extends HttpServlet {
 			e.printStackTrace();
 			request.setAttribute("erro", "Erro ao excluir");
 		}
-		listar(request,response);
-		
+		listar(request, response);
+
 	}
 
 	private void editar(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		try {
 			int codigo = Integer.parseInt(request.getParameter("codigo"));
 			double valor = Double.parseDouble(request.getParameter("valor"));
-			int idRecebimento = Integer.parseInt(request.getParameter("idRecebimento"));
-			
+			int idRecebimento = Integer.parseInt(request.getParameter("tipo-recebimento"));
+
 			SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy");
-			
+
 			Calendar dataRecebimento = Calendar.getInstance();
 			dataRecebimento.setTime(format.parse(request.getParameter("recebimento")));
-			
 
 			TipoRecebimento tipoRecebimento = TipoRecebimento.getTipoRecebimento(idRecebimento);
-			Receita receita = new Receita(0, dataRecebimento, valor, tipoRecebimento);
+			Receita receita = new Receita(codigo, dataRecebimento, valor, tipoRecebimento);
 			receitaDao.atualizar(receita);
 
 			request.setAttribute("msg", "Receita atualizada!");
@@ -106,25 +105,24 @@ public class RecebimentoSevlet extends HttpServlet {
 			e.printStackTrace();
 			request.setAttribute("erro", "Por favor, valide os dados");
 		}
-		listar(request,response);
+		listar(request, response);
 	}
 
 	private void cadastrar(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		try {
-			
+
 			double valor = Double.parseDouble(request.getParameter("valor"));
 			int idRecebimento = Integer.parseInt(request.getParameter("tipo-recebimento"));
-			
+
 			SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy");
-			
+
 			Calendar dataRecebimento = Calendar.getInstance();
 			dataRecebimento.setTime(format.parse(request.getParameter("recebimento")));
-			
 
 			TipoRecebimento tipoRecebimento = TipoRecebimento.getTipoRecebimento(idRecebimento);
 			Receita receita = new Receita(0, dataRecebimento, valor, tipoRecebimento);
-			
+
 			receitaDao.cadastrar(receita);
 
 			request.setAttribute("msg", "Receita cadastrada!");
@@ -137,33 +135,32 @@ public class RecebimentoSevlet extends HttpServlet {
 		}
 		abrirFormCadastro(request, response);
 	}
-	
-    private void abrirFormEdicao(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-    	int codigo = Integer.parseInt(request.getParameter("codigo"));
+
+	private void abrirFormEdicao(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+		int codigo = Integer.parseInt(request.getParameter("codigo"));
 		Receita receita = receitaDao.buscar(codigo);
 		request.setAttribute("receita", receita);
 		carregarTipoRecebimento(request);
 		request.getRequestDispatcher("edicao-receita.jsp").forward(request, response);
-		
+
 	}
 
-	private void abrirFormCadastro(HttpServletRequest request, HttpServletResponse response) 
+	private void abrirFormCadastro(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-//		carregarTipoRecebimento(request);
-		request.setAttribute("tipoRecebimento", TipoRecebimento.values());
+		carregarTipoRecebimento(request);
 		request.getRequestDispatcher("cadastro-receita.jsp").forward(request, response);
 	}
-	
-    private void carregarTipoRecebimento(HttpServletRequest request) {
+
+	private void carregarTipoRecebimento(HttpServletRequest request) {
 		List<TipoRecebimento> lista = Arrays.asList(TipoRecebimento.values());
 		request.setAttribute("tipoRecebimento", lista);
 	}
-	
+
 	private void listar(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		List<Receita> lista = receitaDao.listar();
 		request.setAttribute("receitas", lista);
 		request.getRequestDispatcher("lista-receita.jsp").forward(request, response);
 	}
-	
 
 }

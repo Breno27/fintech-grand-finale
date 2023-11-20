@@ -29,24 +29,29 @@
 			</tr>
 			<c:forEach items="${receitas }" var="r">
 				<tr>
-					<td>${r.recebimento}</td>
-					<td></td>
 					<td>
 						<fmt:formatDate value="${r.data.time }" pattern="dd/MM/yyyy"/>
 					</td>
+					<td>${r.tipoRecebimento.nome}</td>
 					<td>${r.valor}</td>
 					<td>
 						<c:url value="receita" var="link">
 							<c:param name="acao" value="abrir-form-edicao"/>
-							<c:param name="codigo" value="${r.codigo }"/>
+							<c:param name="codigo" value="${r.codigoRecebimento }"/>
 						</c:url>
 						<a href="${link}" class="btn btn-primary btn-xs">Editar</a>
-						<button type="button" class="btn btn-danger btn-xs" data-toggle="modal" data-target="#excluirModal" onclick="codigoExcluir.value=${r.codigo}">
+						<button type="button" class="btn btn-danger btn-xs" data-toggle="modal" data-target="#excluirModal" onclick="codigoExcluir.value=${r.codigoRecebimento}">
   							Excluir
 						</button>
 					</td>
 				</tr>
 			</c:forEach>
+			<%-- <tr>
+				<td>Total</td>
+				<td></td>
+				<td></td>
+				<td>${r.somaReceitas()}</td>
+			</tr> --%>
 		</table>
 	</div>
 	
@@ -63,10 +68,10 @@
         </button>
       </div>
       <div class="modal-body">
-        		Deseja realmente excluir o produto?
+        		Deseja realmente excluir a receita?
       </div>
       <div class="modal-footer">
-      	<form action="produto" method="post">
+      	<form action="receita" method="post">
       		<input type="hidden" name="acao" value="excluir">
       		<input type="hidden" name="codigo" id="codigoExcluir">
 	        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>

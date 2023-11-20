@@ -6,19 +6,17 @@ import java.util.Objects;
 public class Despesa extends Transacao {
 	
     private int codigoDespesa;
-    private int codigoTipoDespesa;
     private TipoDespesa tipoDespesa;
 	
     public Despesa() {
 		super();
 	}
     
-	public Despesa(int codigoDespesa, int codigoUsuario, int codigoTipoDespesa, Calendar data, 
+	public Despesa(int codigoDespesa, Calendar data,
 			double valor, TipoDespesa tipoDespesa) {
 		super.setData(data);
 		super.setValor(valor);
 		this.codigoDespesa = codigoDespesa;
-		this.codigoTipoDespesa = codigoTipoDespesa;
 		this.tipoDespesa = tipoDespesa;
 	}
 
@@ -28,14 +26,6 @@ public class Despesa extends Transacao {
 
 	public void setCodigoDespesa(int codigoDespesa) {
 		this.codigoDespesa = codigoDespesa;
-	}
-
-	public int getCodigoTipoDespesa() {
-		return codigoTipoDespesa;
-	}
-
-	public void setCodigoTipoDespesa(int codigoTipoDespesa) {
-		this.codigoTipoDespesa = codigoTipoDespesa;
 	}
 
 	public TipoDespesa getTipoDespesa() {

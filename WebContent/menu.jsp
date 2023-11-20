@@ -8,10 +8,16 @@
   <div class="collapse navbar-collapse" id="navbarSupportedContent">
     <ul class="navbar-nav mr-auto">
       <li class="nav-item">
-        <a class="nav-link" href="cadastro-receita.jsp">Cadastro</a>
+        <a class="nav-link" href="receita?acao=abrir-form-cadastro">Cadastro Receita</a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="lista-receita.jsp">Receitas</a>
+        <a class="nav-link" href="receita?acao=listar">Receitas</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="despesa?acao=abrir-form-cadastro">Cadastro Despesa</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="despesa?acao=listar">Despesas</a>
       </li>
     </ul>
   </div>

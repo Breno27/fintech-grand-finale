@@ -15,7 +15,19 @@ public class TesteReceitaDAO {
 		
 		ReceitaDAO dao = DAOFactory.getReceitaDAO();
 		
-		Receita receita= new Receita(0, Calendar.getInstance(), 20.2, TipoRecebimento.OUTROS);
+		List<Receita> lista = dao.listar();
+		if(!lista.isEmpty()) {
+			lista.forEach(recebimento -> {
+				try {
+					dao.remover(recebimento.getCodigoRecebimento());
+				} catch (DBException e) {
+					e.printStackTrace();
+				}
+			});
+		}
+		
+		Receita receita = new Receita(0, Calendar.getInstance(), 20.2, TipoRecebimento.OUTROS);
+		System.out.println(receita.getValor());
 		
 		try {
 			dao.cadastrar(receita);
@@ -24,7 +36,10 @@ public class TesteReceitaDAO {
 			e.printStackTrace();
 		}
 		
-		receita = dao.buscar(4);
+		System.out.println(receita.getValor());
+		
+		receita = dao.buscar(receita.getCodigoRecebimento());
+		System.out.println(dao.buscar(receita.getCodigoRecebimento()));
 		receita.setValor(600);
 		receita.setTipoRecebimento(TipoRecebimento.FREELANCE);
 		try {
@@ -34,9 +49,9 @@ public class TesteReceitaDAO {
 			e.printStackTrace();
 		}
 		
-		List<Receita> lista = dao.listar();
+		List<Receita> novaLista = dao.listar();
 		
-		lista.forEach(recebimento -> System.out.println(recebimento.getTipoRecebimento().getNome() + " " + recebimento.getValor() + " " + recebimento.getData().getTimeInMillis()));
+		novaLista.forEach(recebimento -> System.out.println(recebimento.getTipoRecebimento().getNome() + " " + recebimento.getValor() + " " + recebimento.getData().getTimeInMillis()));
 		
 		try {
 			dao.remover(4);

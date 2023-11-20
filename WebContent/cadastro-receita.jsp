@@ -12,10 +12,10 @@
 <%@ include file="menu.jsp" %>
 <div class="container">
 	<h1>Cadastro de Receita</h1>
-	<c:if test="${not empty msg }">
+	<c:if test="${not empty msg}">
 		<div class="alert alert-success">${msg}</div>
 	</c:if>
-	<c:if test="${not empty erro }">
+	<c:if test="${not empty erro}">
 		<div class="alert alert-danger">${erro}</div>
 	</c:if>
 	<form action="receita" method="post">
@@ -28,8 +28,8 @@
 			<label for="id-tipo-recebimento">Tipo de Recebimento</label>
 			<select name="tipo-recebimento" id="id-tipo-recebimento" class="form-control">
 				<option value="0">Selecione</option>
-				<c:forEach items="${tipoRecebimento }" var="tr">
-					<option value="${tr.codigo }" >${tr.nome }</option>
+				<c:forEach items="${tipoRecebimento}" var="tr">
+					<option value="${tr.codigo}" >${tr.nome}</option>
 				</c:forEach>
 			</select>
 		</div>

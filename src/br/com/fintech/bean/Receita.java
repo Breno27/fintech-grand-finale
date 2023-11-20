@@ -1,12 +1,11 @@
 package br.com.fintech.bean;
 
 import java.util.Calendar;
-import java.util.Objects;
+import java.util.List;
 
 public class Receita extends Transacao {
 	
     private int codigoRecebimento;
-    private double valorRecebimento;
     private TipoRecebimento tipoRecebimento;
 
     public Receita() {
@@ -14,10 +13,10 @@ public class Receita extends Transacao {
     }
     
 	public Receita(int codigoRecebimento, Calendar data,
-			double valorRecebimento, TipoRecebimento tipoRecebimento) {
+			double valor, TipoRecebimento tipoRecebimento) {
 		super.setData(data);
+		super.setValor(valor);
 		this.codigoRecebimento = codigoRecebimento;
-		this.valorRecebimento = valorRecebimento;
 		this.tipoRecebimento = tipoRecebimento;
 	}
 
@@ -29,20 +28,19 @@ public class Receita extends Transacao {
 		this.codigoRecebimento = codigoRecebimento;
 	}
 
-	public double getValorRecebimento() {
-		return valorRecebimento;
-	}
-
-	public void setValorRecebimento(double valorRecebimento) {
-		this.valorRecebimento = valorRecebimento;
-	}
-
 	public TipoRecebimento getTipoRecebimento() {
 		return tipoRecebimento;
 	}
 
 	public void setTipoRecebimento(TipoRecebimento tipoRecebimento) {
 		this.tipoRecebimento = tipoRecebimento;
+	}
+	
+	public Double somaReceitas(List<Receita> receitas) {
+		Double totalReceitas = receitas.stream()
+				.mapToDouble(receita -> receita.getValor())
+				.sum();
+		return totalReceitas;
 	}
     
 }
