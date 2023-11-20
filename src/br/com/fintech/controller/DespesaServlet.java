@@ -1,4 +1,4 @@
-package br.com.fintech.servlet;
+package br.com.fintech.controller;
 
 import java.io.IOException;
 import java.text.SimpleDateFormat;

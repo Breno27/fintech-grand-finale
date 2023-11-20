@@ -1,7 +1,6 @@
 package br.com.fintech.bean;
 
 import java.util.Calendar;
-import java.util.Objects;
 
 public class Despesa extends Transacao {
 	

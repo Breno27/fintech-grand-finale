@@ -1,8 +1,7 @@
-package br.com.fintech.servlet;
+package br.com.fintech.controller;
 
 import java.io.IOException;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
 import java.util.List;

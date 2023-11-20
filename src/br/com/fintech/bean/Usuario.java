@@ -1,6 +1,6 @@
 package br.com.fintech.bean;
 
-import java.util.Objects;
+import br.com.fintech.util.CriptografiaUtils;
 
 public class Usuario {
     private String nome;
@@ -9,14 +9,18 @@ public class Usuario {
     
     public Usuario() {
 		super();
-
 	}
     
 	public Usuario(String nome, String email, String senha) {
 		super();
 		this.nome = nome;
 		this.email = email;
-		this.senha = senha;
+		setSenha(senha);
+	}
+
+	public Usuario(String email, String senha) {
+		this.email = email;
+		setSenha(senha);
 	}
 
 	public String getNome() {
@@ -39,8 +43,13 @@ public class Usuario {
 		return senha;
 	}
 
-	/*
-	 * public void setSenha(String senha) { this.senha = senha; }
-	 */
+	public void setSenha(String senha) {
+		try {
+			this.senha = CriptografiaUtils.criptografar(senha);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+
 
 }
